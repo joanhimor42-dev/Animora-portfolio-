@@ -1,0 +1,820 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eadcff">
+<title>ANIMORA | A World of Animal Love</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--purple:#7952a8;
+--dark:#38234f;
+--light:#fffaff;
+--text:#554661;
+}
+
+body{
+font-family:Arial,sans-serif;
+color:var(--text);
+min-height:100vh;
+background:linear-gradient(-45deg,#f8dff0,#e7dcff,#d8efff,#fce5ed);
+background-size:400% 400%;
+animation:bg 18s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0 50%}
+50%{background-position:100% 50%}
+100%{background-position:0 50%}
+}
+
+.container{
+width:min(1200px,94%);
+margin:auto;
+padding:25px 0;
+display:grid;
+grid-template-columns:240px 1fr;
+gap:22px;
+align-items:start;
+}
+
+.sidebar,.main{
+background:rgba(255,255,255,.88);
+backdrop-filter:blur(12px);
+border:1px solid white;
+border-radius:24px;
+box-shadow:0 10px 35px rgba(80,45,110,.10);
+}
+
+.sidebar{
+padding:25px 18px;
+text-align:center;
+position:sticky;
+top:20px;
+}
+
+.logo{
+width:85px;height:85px;
+margin:0 auto 12px;
+border-radius:50%;
+background:linear-gradient(135deg,#c99bea,#f4c6df);
+display:flex;align-items:center;justify-content:center;
+font-size:45px;
+}
+
+.sidebar h1{
+color:var(--purple);
+font-size:27px;
+letter-spacing:3px;
+}
+
+.tagline{
+font-size:12px;
+color:#9075a7;
+margin:7px 0 22px;
+}
+
+.nav{
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.nav button{
+border:0;
+background:transparent;
+padding:13px 15px;
+border-radius:13px;
+text-align:left;
+color:#665375;
+font-size:15px;
+cursor:pointer;
+transition:.25s;
+}
+
+.nav button:hover,.nav button.active{
+background:linear-gradient(100deg,#d9c1f2,#f5d7e8);
+color:#49305f;
+font-weight:bold;
+}
+
+.sidebar-note{
+margin-top:22px;
+padding:14px;
+background:#f8efff;
+border-radius:15px;
+font-size:12px;
+color:#806a91;
+line-height:1.6;
+}
+
+.main{
+min-width:0;
+padding:28px;
+min-height:650px;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.page-heading{margin-bottom:24px}
+.page-heading h2{
+font-size:30px;
+color:var(--dark);
+margin-bottom:8px;
+}
+.page-heading p{
+color:#897794;
+line-height:1.7;
+}
+
+/* HOME */
+
+.hero{
+min-height:470px;
+border-radius:22px;
+padding:40px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+background:
+linear-gradient(rgba(48,27,65,.45),rgba(48,27,65,.55)),
+url("https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=1400&q=85");
+background-size:cover;
+background-position:center;
+color:white;
+}
+
+.hero-label{
+width:fit-content;
+padding:8px 15px;
+background:rgba(255,255,255,.2);
+border-radius:30px;
+margin-bottom:20px;
+font-size:13px;
+}
+
+.hero h2{
+font-size:clamp(35px,6vw,60px);
+line-height:1.1;
+max-width:600px;
+margin-bottom:18px;
+}
+
+.hero p{
+max-width:500px;
+line-height:1.8;
+}
+
+.hero-button{
+width:fit-content;
+margin-top:25px;
+border:0;
+border-radius:30px;
+padding:13px 23px;
+background:white;
+color:var(--dark);
+font-weight:bold;
+cursor:pointer;
+}
+
+.section-title{
+color:var(--dark);
+margin:28px 0 16px;
+}
+
+.card-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:17px;
+}
+
+.info-card{
+background:#fbf5ff;
+border:1px solid #f0e4f7;
+padding:22px;
+border-radius:18px;
+}
+
+.info-card .emoji{font-size:30px;margin-bottom:12px}
+.info-card h3{color:var(--purple);margin-bottom:8px}
+.info-card p{color:#786a80;font-size:14px;line-height:1.7}
+
+/* ABOUT */
+
+.about-box{
+background:#fbf5ff;
+border-radius:20px;
+padding:25px;
+line-height:1.9;
+color:#706078;
+margin-bottom:20px;
+}
+
+.about-box h3{color:var(--purple);margin-bottom:12px}
+
+/* GALLERY */
+
+.gallery-controls{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:22px;
+}
+
+.filter-btn{
+border:1px solid #e4d2ef;
+background:#fffaff;
+color:#765a8c;
+padding:10px 18px;
+border-radius:30px;
+cursor:pointer;
+}
+
+.filter-btn:hover,.filter-btn.active{
+background:var(--purple);
+color:white;
+}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.gallery-item{
+position:relative;
+overflow:hidden;
+border-radius:17px;
+aspect-ratio:1/1;
+background:#eee1f6;
+}
+
+.gallery-item img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+transition:transform .4s;
+}
+
+.gallery-item:hover img{transform:scale(1.08)}
+.gallery-item.hidden{display:none}
+
+.gallery-caption{
+position:absolute;
+bottom:0;left:0;right:0;
+padding:14px 10px;
+background:linear-gradient(transparent,rgba(30,15,40,.8));
+color:white;
+font-size:14px;
+font-weight:bold;
+}
+
+/* FAVORITES */
+
+.favorite-list{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:16px;
+}
+
+.favorite-card{
+background:#fbf5ff;
+border-radius:18px;
+padding:22px;
+border:1px solid #f0e4f7;
+}
+
+.favorite-card span{font-size:34px}
+.favorite-card h3{margin:10px 0 7px;color:var(--purple)}
+.favorite-card p{font-size:14px;color:#786a80;line-height:1.7}
+
+/* BLOG */
+
+.blog-card{
+background:#fbf5ff;
+border-radius:18px;
+padding:24px;
+margin-bottom:17px;
+border-left:5px solid #c69be2;
+}
+
+.blog-card h3{color:var(--purple);margin-bottom:10px}
+.blog-card p{color:#786a80;line-height:1.8;font-size:14px}
+
+/* CONTACT */
+
+.contact-box{
+background:#fbf5ff;
+border-radius:20px;
+padding:25px;
+}
+
+.contact-intro{
+color:#786a80;
+line-height:1.8;
+margin-bottom:20px;
+}
+
+.social-link{
+display:flex;
+align-items:center;
+gap:15px;
+padding:18px;
+margin-bottom:15px;
+background:white;
+border:1px solid #eadcf5;
+border-radius:17px;
+text-decoration:none;
+color:#38234f;
+transition:.3s;
+}
+
+.social-link>span{font-size:30px}
+.social-link div{flex:1}
+.social-link strong{color:#7952a8;font-size:16px}
+.social-link p{color:#897794;font-size:13px;margin-top:5px}
+.social-link b{color:#7952a8;font-size:22px}
+
+.social-link:hover{
+background:#f3e8ff;
+transform:translateY(-4px);
+box-shadow:0 8px 20px rgba(80,45,110,.12);
+}
+
+.footer{
+text-align:center;
+color:#927da0;
+font-size:12px;
+padding:25px 5px 5px;
+line-height:1.8;
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+.container{
+grid-template-columns:1fr;
+width:94%;
+padding:15px 0;
+}
+.sidebar{position:static;padding:18px}
+.logo{width:65px;height:65px;font-size:35px}
+.nav{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:7px;
+}
+.nav button{
+text-align:center;
+padding:11px 5px;
+font-size:13px;
+}
+.sidebar-note{display:none}
+.main{padding:20px}
+.hero{min-height:390px;padding:25px}
+.gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:480px){
+.card-grid,.favorite-list{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:repeat(2,1fr)}
+.page-heading h2{font-size:25px}
+.hero h2{font-size:38px}
+.main{padding:15px}
+.social-link{padding:14px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div class="logo">🐾</div>
+<h1>ANIMORA</h1>
+<p class="tagline">A WORLD OF ANIMAL LOVE</p>
+
+<nav class="nav">
+<button class="active" data-page="home">🏠 Home</button>
+<button data-page="about">💜 About</button>
+<button data-page="gallery">🖼️ Gallery</button>
+<button data-page="favorites">❤️ Favorites</button>
+<button data-page="blog">📝 Blog</button>
+<button data-page="contact">✉️ Contact</button>
+</nav>
+
+<div class="sidebar-note">
+🐾 Every animal deserves kindness, care, and love.
+</div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- HOME -->
+<section class="page active" id="home">
+
+<div class="hero">
+<span class="hero-label">🐾 Welcome to ANIMORA</span>
+<h2>A World Full of Animal Love</h2>
+<p>
+Discover the wonderful world of animals! Learn about different
+animals, explore beautiful pictures, and understand why every
+animal deserves love and protection.
+</p>
+<button class="hero-button" onclick="showPage('about')">
+Discover More →
+</button>
+</div>
+
+<h2 class="section-title">Why Animals Matter 🐾</h2>
+
+<div class="card-grid">
+<div class="info-card">
+<div class="emoji">❤️</div>
+<h3>Love and Care</h3>
+<p>Animals need kindness, attention, food, and a safe place to live.</p>
+</div>
+
+<div class="info-card">
+<div class="emoji">🌍</div>
+<h3>Protect Wildlife</h3>
+<p>Wild animals help maintain balance in nature and our environment.</p>
+</div>
+
+<div class="info-card">
+<div class="emoji">🐶</div>
+<h3>Animal Friends</h3>
+<p>Pets can bring happiness, companionship, and wonderful memories.</p>
+</div>
+
+<div class="info-card">
+<div class="emoji">🌱</div>
+<h3>Respect All Animals</h3>
+<p>Every animal has an important role in our beautiful world.</p>
+</div>
+</div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+
+<div class="page-heading">
+<h2>About ANIMORA 💜</h2>
+<p>Get to know our website and its purpose.</p>
+</div>
+
+<div class="about-box">
+<h3>Welcome to ANIMORA!</h3>
+<p>
+ANIMORA is a website created for animal lovers. It shares
+information, pictures, and interesting facts about different
+kinds of animals. It encourages people to appreciate animals
+and understand the importance of treating them with kindness.
+</p>
+</div>
+
+<div class="about-box">
+<h3>🎯 Our Mission</h3>
+<p>
+Our mission is to promote kindness, awareness, and responsible
+care for animals. We want to inspire people to protect animals
+and give them a safe and loving environment.
+</p>
+</div>
+
+<div class="about-box">
+<h3>🌟 Our Vision</h3>
+<p>
+Our vision is a world where all animals are respected, protected,
+and treated with compassion. We hope to encourage more people
+to become responsible and caring animal lovers.
+</p>
+</div>
+
+<div class="about-box">
+<h3>🐾 Our Goal</h3>
+<p>
+To provide an enjoyable and informative website where visitors
+can discover animals, explore pictures, and learn how to care
+for and protect them.
+</p>
+</div>
+
+</section>
+
+<!-- GALLERY -->
+<section class="page" id="gallery">
+
+<div class="page-heading">
+<h2>Animal Gallery 🖼️</h2>
+<p>Explore beautiful pictures of different animals.</p>
+</div>
+
+<div class="gallery-controls">
+<button class="filter-btn active" data-filter="all">All Animals</button>
+<button class="filter-btn" data-filter="mammals">Mammals</button>
+<button class="filter-btn" data-filter="birds">Birds</button>
+<button class="filter-btn" data-filter="others">Others</button>
+</div>
+
+<div class="gallery-grid">
+
+<div class="gallery-item" data-category="mammals">
+<img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=600&q=80" alt="Dog">
+<div class="gallery-caption">Dog</div>
+</div>
+
+<div class="gallery-item" data-category="mammals">
+<img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80" alt="Cat">
+<div class="gallery-caption">Cat</div>
+</div>
+
+<div class="gallery-item" data-category="mammals">
+<img src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&fit=crop&w=600&q=80" alt="Panda">
+<div class="gallery-caption">Panda</div>
+</div>
+
+<div class="gallery-item" data-category="mammals">
+<img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80" alt="Puppies">
+<div class="gallery-caption">Puppies</div>
+</div>
+
+<div class="gallery-item" data-category="mammals">
+<img src="https://images.unsplash.com/photo-1456926631375-92c8ce872def?auto=format&fit=crop&w=600&q=80" alt="Rabbit">
+<div class="gallery-caption">Rabbit</div>
+</div>
+
+<div class="gallery-item" data-category="mammals">
+<img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=600&q=80" alt="Dog">
+<div class="gallery-caption">Cute Dog</div>
+</div>
+
+<div class="gallery-item" data-category="birds">
+<img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=600&q=80" alt="Parrot">
+<div class="gallery-caption">Parrot</div>
+</div>
+
+<div class="gallery-item" data-category="birds">
+<img src="https://images.unsplash.com/photo-1555169062-013468b47731?auto=format&fit=crop&w=600&q=80" alt="Bird">
+<div class="gallery-caption">Colorful Bird</div>
+</div>
+
+<div class="gallery-item" data-category="others">
+<img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=600&q=80" alt="Fox">
+<div class="gallery-caption">Fox</div>
+</div>
+
+</div>
+</section>
+
+<!-- FAVORITES -->
+<section class="page" id="favorites">
+
+<div class="page-heading">
+<h2>My Favorite Animals ❤️</h2>
+<p>Some of the animals I love and appreciate.</p>
+</div>
+
+<div class="favorite-list">
+
+<div class="favorite-card">
+<span>🐶</span>
+<h3>Dogs</h3>
+<p>Dogs are loyal, friendly, and wonderful companions.</p>
+</div>
+
+<div class="favorite-card">
+<span>🐱</span>
+<h3>Cats</h3>
+<p>Cats are adorable animals that can bring happiness.</p>
+</div>
+
+<div class="favorite-card">
+<span>🦋</span>
+<h3>Butterflies</h3>
+<p>Butterflies are beautiful insects that help pollinate flowers.</p>
+</div>
+
+<div class="favorite-card">
+<span>🐬</span>
+<h3>Dolphins</h3>
+<p>Dolphins are intelligent marine mammals that live in the ocean.</p>
+</div>
+
+<div class="favorite-card">
+<span>🐼</span>
+<h3>Pandas</h3>
+<p>Pandas are amazing animals known for their black and white fur.</p>
+</div>
+
+<div class="favorite-card">
+<span>🦜</span>
+<h3>Parrots</h3>
+<p>Parrots are colorful birds known for their intelligence.</p>
+</div>
+
+</div>
+</section>
+
+<!-- BLOG -->
+<section class="page" id="blog">
+
+<div class="page-heading">
+<h2>Animal Blog 📝</h2>
+<p>Learn simple ways to understand and care for animals.</p>
+</div>
+
+<div class="blog-card">
+<h3>🐾 1. Show Kindness to Animals</h3>
+<p>
+Animals deserve kindness and respect. Treat them gently,
+provide proper care, and never hurt or disturb them.
+</p>
+</div>
+
+<div class="blog-card">
+<h3>🌳 2. Protect Wildlife</h3>
+<p>
+Wild animals need safe natural habitats. Protect forests,
+rivers, and oceans to help wildlife survive.
+</p>
+</div>
+
+<div class="blog-card">
+<h3>🐕 3. Responsible Pet Care</h3>
+<p>
+Pets need clean water, healthy food, exercise, regular
+veterinary care, and a safe environment.
+</p>
+</div>
+
+<div class="blog-card">
+<h3>🌎 4. Every Animal Matters</h3>
+<p>
+Big or small, every animal plays a role in nature.
+We should respect and protect all living creatures.
+</p>
+</div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="contact">
+
+<div class="page-heading">
+<h2>Contact Me 💌</h2>
+<p>Let's connect! Visit my social media platforms.</p>
+</div>
+
+<div class="contact-box">
+
+<p class="contact-intro">
+Thank you for visiting ANIMORA! You can find my social
+media platforms and Gmail account below.
+</p>
+
+<a class="social-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+<span>▶️</span>
+<div>
+<strong>YouTube Channel</strong>
+<p>Joan Himor</p>
+</div>
+<b>↗</b>
+</a>
+
+<a class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+<span>💙</span>
+<div>
+<strong>Facebook</strong>
+<p>Joan Himor</p>
+</div>
+<b>↗</b>
+</a>
+
+<a class="social-link" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">
+<span>🎵</span>
+<div>
+<strong>TikTok</strong>
+<p>Joan Himor</p>
+</div>
+<b>↗</b>
+</a>
+
+<a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+<span>📸</span>
+<div>
+<strong>Instagram</strong>
+<p>Joan Himor</p>
+</div>
+<b>↗</b>
+</a>
+
+<a class="social-link" href="mailto:joanhimor42@gmail.com">
+<span>✉️</span>
+<div>
+<strong>Gmail Account</strong>
+<p>joanhimor42@gmail.com</p>
+</div>
+<b>↗</b>
+</a>
+
+</div>
+</section>
+
+<footer class="footer">
+<p>🐾 © 2026 ANIMORA | A World of Animal Love</p>
+<p>Made with ❤️ for all animal lovers.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+
+/* NAVIGATION */
+
+function showPage(pageId){
+
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
+
+document.querySelectorAll(".nav button").forEach(button=>{
+button.classList.remove("active");
+});
+
+const selectedPage=document.getElementById(pageId);
+
+if(selectedPage){
+selectedPage.classList.add("active");
+}
+
+const selectedButton=document.querySelector(
+'.nav button[data-page="'+pageId+'"]'
+);
+
+if(selectedButton){
+selectedButton.classList.add("active");
+}
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+/* NAVIGATION BUTTONS */
+
+document.querySelectorAll(".nav button").forEach(button=>{
+
+button.addEventListener("click",function(){
+
+showPage(this.dataset.page);
+
+});
+
+});
+
+/* GALLERY FILTERS */
+
+document.querySelectorAll(".filter-btn").forEach(button=>{
+
+button.addEventListener("click",function(){
+
+const filter=this.dataset.filter;
+
+document.querySelectorAll(".filter-btn").forEach(btn=>{
+btn.classList.remove("active");
+});
+
+this.classList.add("active");
+
+document.querySelectorAll(".gallery-item").forEach(item=>{
+
+if(filter==="all" || item.dataset.category===filter){
+item.classList.remove("hidden");
+}else{
+item.classList.add("hidden");
+}
+
+});
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
